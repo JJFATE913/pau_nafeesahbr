@@ -73,10 +73,12 @@ const consentRowSx = {
 function ConsentCheck({
   checked,
   onChange,
+  required = true,
   children,
 }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -84,7 +86,7 @@ function ConsentCheck({
       sx={consentRowSx}
       control={
         <Checkbox
-          required
+          required={required}
           checked={checked}
           onChange={(event) => onChange(event.target.checked)}
         />
@@ -175,8 +177,8 @@ export default function BookingCalendar() {
       );
       return;
     }
-    if (!agreedTerms || !agreedSms) {
-      setError("Please accept the policies and SMS consent before booking.");
+    if (!agreedTerms) {
+      setError("Please agree to the Terms of Use and Privacy Policy before booking.");
       return;
     }
     setSubmitting(true);
@@ -193,13 +195,19 @@ export default function BookingCalendar() {
           serviceKind,
           serviceDetail: serviceKind === "other" ? serviceDetail.trim() : "",
           termsAccepted: true,
-          smsConsent: true,
+          smsConsent: agreedSms,
         }),
       });
       const data = await readJson<
         ApiError & {
           appointment?: { id: string };
-          sms?: { skipped?: boolean; client?: boolean; studio?: boolean; clientOptedOut?: boolean };
+          sms?: {
+            skipped?: boolean;
+            client?: boolean;
+            studio?: boolean;
+            clientOptedOut?: boolean;
+            clientDeclined?: boolean;
+          };
         }
       >(response);
       if (!response.ok || !data.appointment) {
@@ -207,11 +215,13 @@ export default function BookingCalendar() {
       }
       const texts = data.sms?.skipped
         ? "setup"
-        : data.sms?.clientOptedOut
-          ? "opted-out"
-          : data.sms?.client && data.sms?.studio
-            ? "sent"
-            : "partial";
+        : data.sms?.clientDeclined
+          ? "no-sms"
+          : data.sms?.clientOptedOut
+            ? "opted-out"
+            : data.sms?.client && data.sms?.studio
+              ? "sent"
+              : "partial";
       router.push(`/book/confirmed/${data.appointment.id}?texts=${texts}`);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Booking failed");
@@ -387,15 +397,18 @@ export default function BookingCalendar() {
                   I agree to the <PolicyLink href="/legal/terms">Terms of Use</PolicyLink> and{" "}
                   <PolicyLink href="/legal/privacy">Privacy Policy</PolicyLink>.
                 </ConsentCheck>
-                <ConsentCheck checked={agreedSms} onChange={setAgreedSms}>
+                <ConsentCheck checked={agreedSms} onChange={setAgreedSms} required={false}>
                   I agree to receive appointment text messages from {business.name} at the mobile
-                  number I provided. These texts are booking confirmations, calendar links, and
-                  scheduling updates. Message frequency varies; typically 1–2 messages per
-                  appointment. Msg & data rates may apply. Reply HELP for help. Reply STOP to opt
-                  out. Consent is not a condition of purchase. See our{" "}
+                  number I provided. These texts are booking confirmations and calendar links.
+                  Message frequency varies; typically 1–2 messages per appointment. Msg & data
+                  rates may apply. Reply HELP for help. Reply STOP to opt out. Consent is not a
+                  condition of purchase. See our{" "}
                   <PolicyLink href="/legal/terms">Terms of Use</PolicyLink> and{" "}
                   <PolicyLink href="/legal/privacy">Privacy Policy</PolicyLink>.
                 </ConsentCheck>
+                <Typography color="text.secondary" sx={{ fontSize: 13, pl: { xs: 4.5, md: 4.75 } }}>
+                  Optional. You can confirm this appointment without checking this box.
+                </Typography>
               </Stack>
               <Button
                 type="submit"
@@ -403,7 +416,6 @@ export default function BookingCalendar() {
                 disabled={
                   submitting ||
                   !agreedTerms ||
-                  !agreedSms ||
                   (serviceKind === "other" && serviceDetail.trim().length < 2)
                 }
                 sx={{ alignSelf: "flex-start" }}

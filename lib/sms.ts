@@ -10,6 +10,7 @@ export type SmsResult = {
   studio: boolean;
   skipped: boolean;
   clientOptedOut?: boolean;
+  clientDeclined?: boolean;
   error?: string;
 };
 
@@ -65,7 +66,9 @@ export async function sendAppointmentTexts(appointment: Appointment): Promise<Sm
 
   const result: SmsResult = { client: false, studio: false, skipped: false };
 
-  if (await isSmsOptedOut(appointment.phone)) {
+  if (!appointment.smsConsentAt) {
+    result.clientDeclined = true;
+  } else if (await isSmsOptedOut(appointment.phone)) {
     result.clientOptedOut = true;
   } else {
     try {

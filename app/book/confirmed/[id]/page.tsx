@@ -66,6 +66,12 @@ export default async function BookingConfirmedPage({
             .
           </Alert>
         ) : null}
+        {texts === "no-sms" ? (
+          <Alert severity="info" sx={{ mb: 3 }}>
+            The appointment is booked. We did not send a confirmation text because SMS was not
+            selected. Call {business.phoneDisplay} if you need this visit confirmed.
+          </Alert>
+        ) : null}
 
         <Typography color="text.secondary" sx={{ fontSize: 18, mb: 4 }}>
           {appointment.name}, we have {when} at{" "}
@@ -73,11 +79,13 @@ export default async function BookingConfirmedPage({
           {appointment.service ? ` for ${appointment.service}` : ""} held at {business.name}.{" "}
           {texts === "sent"
             ? "A confirmation text was sent to your phone and to the studio. Reply STOP on that text to opt out of appointment messages."
-            : texts === "opted-out"
-              ? "Keep this page to add the visit to a calendar. This number is opted out of appointment texts."
-              : texts === "partial"
-                ? "Please keep this page — one of the confirmation texts may not have arrived."
-                : `Keep this page to add the visit to a calendar. You can also call or text the studio at ${business.phoneDisplay}.`}{" "}
+            : texts === "no-sms"
+              ? "Keep this page to add the visit to a calendar. No confirmation text was sent."
+              : texts === "opted-out"
+                ? "Keep this page to add the visit to a calendar. This number is opted out of appointment texts."
+                : texts === "partial"
+                  ? "Please keep this page — one of the confirmation texts may not have arrived."
+                  : `Keep this page to add the visit to a calendar. You can also call or text the studio at ${business.phoneDisplay}.`}{" "}
           Use the buttons below to add it to Google, Outlook, or Apple Calendar.
         </Typography>
 

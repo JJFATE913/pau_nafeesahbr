@@ -54,12 +54,9 @@ export async function POST(request: Request) {
   if (!isValidPhone(phone)) {
     return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
   }
-  if (!termsAccepted || !smsConsent) {
+  if (!termsAccepted) {
     return NextResponse.json(
-      {
-        error:
-          "Please agree to the studio policies and SMS consent before booking online.",
-      },
+      { error: "Please agree to the Terms of Use and Privacy Policy before booking." },
       { status: 400 },
     );
   }
@@ -106,7 +103,7 @@ export async function POST(request: Request) {
     durationMinutes,
     createdAt: consentedAt,
     termsAcceptedAt: consentedAt,
-    smsConsentAt: consentedAt,
+    smsConsentAt: smsConsent ? consentedAt : undefined,
   };
 
   // The store rejects the write if another guest claimed the slot in the meantime.

@@ -84,7 +84,7 @@ export const legalDocs: LegalDoc[] = [
         blocks: [
           {
             type: "p",
-            text: "If you book online and give a phone number, we use it to send transactional appointment messages (confirmation, calendar link, and scheduling updates). Details are in our SMS Terms. We do not sell your number. We do not use it for unrelated marketing blasts.",
+            text: "If you check the optional SMS box on the booking form, we use your phone number to send transactional appointment messages (confirmation, calendar link, and scheduling updates). Details are in our SMS Terms. We do not sell your number. We do not use it for unrelated marketing blasts.",
           },
         ],
       },
@@ -391,7 +391,7 @@ export const legalDocs: LegalDoc[] = [
         blocks: [
           {
             type: "p",
-            text: "You consent to appointment texts only by checking the SMS box on the booking form. That box is separate from agreeing to the Terms of Use and Privacy Policy. Consent is not a condition of purchase; you may book by calling the studio instead if you do not want SMS.",
+            text: "You consent to appointment texts only by checking the optional SMS box on the booking form. That box is never pre-checked and is separate from agreeing to the Terms of Use and Privacy Policy. You can complete an online booking without it. Consent is not a condition of purchase; you may also book by calling the studio if you do not want SMS.",
           },
         ],
       },
