@@ -399,10 +399,10 @@ export default function BookingCalendar() {
                 </ConsentCheck>
                 <ConsentCheck checked={agreedSms} onChange={setAgreedSms} required={false}>
                   I agree to receive appointment text messages from {business.name} at the mobile
-                  number I provided. These texts are booking confirmations and calendar links.
-                  Message frequency varies; typically 1–2 messages per appointment. Msg & data
-                  rates may apply. Reply HELP for help. Reply STOP to opt out. Consent is not a
-                  condition of purchase. See our{" "}
+                  number I provided. These texts are booking confirmations, calendar links, and a
+                  reminder the day before your visit. Message frequency varies; typically 1–2
+                  messages per appointment. Msg & data rates may apply. Reply HELP for help. Reply
+                  STOP to opt out. Consent is not a condition of purchase. See our{" "}
                   <PolicyLink href="/legal/terms">Terms of Use</PolicyLink> and{" "}
                   <PolicyLink href="/legal/privacy">Privacy Policy</PolicyLink>.
                 </ConsentCheck>

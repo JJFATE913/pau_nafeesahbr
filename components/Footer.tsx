@@ -43,6 +43,9 @@ export default function Footer() {
             <Link href={business.phoneHref} color="primary" underline="hover">
               {business.phoneDisplay}
             </Link>
+            <Link href="/prices" color="text.secondary" underline="hover" sx={{ display: "block", mt: 1 }}>
+              Prices
+            </Link>
           </Box>
           <Box>
             <Typography variant="overline" sx={{ color: "info.main", letterSpacing: "0.2em" }}>

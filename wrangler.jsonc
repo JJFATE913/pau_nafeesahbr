@@ -1,7 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "pau-nafeesah-beauty-room",
-	"main": ".open-next/worker.js",
+	"main": "worker.ts",
 	"compatibility_date": "2026-08-01",
 	// nodejs_compat is required by the Next.js adapter. global_fetch_strictly_public lets
 	// the Worker call Twilio over the public internet.
@@ -15,6 +15,10 @@
 	},
 	"observability": {
 		"enabled": true
+	},
+	"triggers": {
+		// 10:00 AM and 4:00 PM Atlantic (Puerto Rico, UTC−4). The second run retries if morning Twilio failed.
+		"crons": ["0 14 * * *", "0 20 * * *"]
 	},
 	"vars": {
 		"SALON_TIMEZONE": "America/Puerto_Rico",

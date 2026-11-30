@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   if (keyword === "start") {
     await optInSms(from);
     return xml(
-      `${business.name}: you are opted in to appointment texts (confirmations and calendar links). Message frequency varies; typically 1-2 messages per appointment. Msg & data rates may apply. Reply HELP for help. Reply STOP to opt out.`,
+      `${business.name}: you are opted in to appointment texts (confirmations, calendar links, and a reminder the day before your visit). Message frequency varies; typically 1-2 messages per appointment. Msg & data rates may apply. Reply HELP for help. Reply STOP to opt out.`,
     );
   }
 

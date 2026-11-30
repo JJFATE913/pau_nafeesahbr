@@ -84,7 +84,7 @@ export const legalDocs: LegalDoc[] = [
         blocks: [
           {
             type: "p",
-            text: "If you check the optional SMS box on the booking form, we use your phone number to send transactional appointment messages (confirmation, calendar link, and scheduling updates). Details are in our SMS Terms. We do not sell your number. We do not use it for unrelated marketing blasts.",
+            text: "If you check the optional SMS box on the booking form, we use your phone number to send transactional appointment messages (confirmation, calendar link, a reminder the day before, and scheduling updates). Details are in our SMS Terms. We do not sell your number. We do not use it for unrelated marketing blasts.",
           },
         ],
       },
@@ -382,7 +382,7 @@ export const legalDocs: LegalDoc[] = [
         blocks: [
           {
             type: "p",
-            text: `${studio} may send transactional text messages about appointments you request: confirmations, calendar links, time changes, running-late notices, and similar scheduling messages. These are not advertising campaigns.`,
+            text: `${studio} may send transactional text messages about appointments you request: confirmations, calendar links, a reminder the day before your visit, time changes, running-late notices, and similar scheduling messages. These are not advertising campaigns.`,
           },
         ],
       },
@@ -400,7 +400,7 @@ export const legalDocs: LegalDoc[] = [
         blocks: [
           {
             type: "p",
-            text: "You will typically receive a small number of messages per booking (often one confirmation, plus a notice only if something changes). Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. Delivery depends on your carrier, your phone, and (when applicable) Twilio and carrier registration rules.",
+            text: "You will typically receive a small number of messages per booking (often one confirmation and one reminder the day before, plus a notice only if something changes). Message and data rates may apply. Carriers are not liable for delayed or undelivered messages. Delivery depends on your carrier, your phone, and (when applicable) Twilio and carrier registration rules.",
           },
         ],
       },

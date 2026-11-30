@@ -18,8 +18,9 @@ import { useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/prices", label: "Prices" },
   { href: "/past-customers", label: "Past Customers" },
-  { href: "/book", label: "Book Appointment" },
+  { href: "/book", label: "Book" },
 ];
 
 export default function NavBar() {
@@ -95,6 +96,10 @@ export default function NavBar() {
                 sx={{
                   color: active ? "white" : "text.secondary",
                   "&:hover": { color: "white" },
+                  px: 1.75,
+                  minWidth: 0,
+                  letterSpacing: "0.08em",
+                  fontSize: 12,
                 }}
               >
                 {link.label}

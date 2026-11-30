@@ -80,6 +80,9 @@ export default function HomePage() {
                 <Button href="/book" variant="contained" sx={heroButtonSx}>
                   Book an appointment
                 </Button>
+                <Button href="/prices" variant="outlined" color="inherit" sx={heroButtonSx}>
+                  View prices
+                </Button>
                 <Button href="/past-customers" variant="outlined" color="inherit" sx={heroButtonSx}>
                   View past customers
                 </Button>

@@ -91,3 +91,24 @@ export async function sendAppointmentTexts(appointment: Appointment): Promise<Sm
 
   return result;
 }
+
+export type ReminderOutcome = "sent" | "skipped" | "failed";
+
+export async function sendAppointmentReminder(appointment: Appointment): Promise<ReminderOutcome> {
+  const config = twilioConfig();
+  if (!config) return "failed";
+  if (!appointment.smsConsentAt) return "skipped";
+  if (await isSmsOptedOut(appointment.phone)) return "skipped";
+
+  const when = formatSlotRange(appointment.time, appointmentDuration(appointment));
+  const service = appointment.service || "your appointment";
+  const page = calendarPageUrl(appointment.id);
+  const body = `${business.name} reminder: ${service} tomorrow ${appointment.date} ${when}. Calendar: ${page}\nReply STOP to opt out of appointment texts. Reply HELP for help. Msg & data rates may apply.`;
+
+  try {
+    await sendTwilioSms(appointment.phone, body);
+    return "sent";
+  } catch {
+    return "failed";
+  }
+}
