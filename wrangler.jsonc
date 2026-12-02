@@ -1,7 +1,10 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "pau-nafeesah-beauty-room",
-	"main": "worker.ts",
+	"main": ".open-next/worker.js",
+	// Custom domain is attached in the dashboard; skip workers.dev subdomain API
+	// (the Cloud Agent API token lacks Workers Subdomain read permission).
+	"workers_dev": false,
 	"compatibility_date": "2026-08-01",
 	// nodejs_compat is required by the Next.js adapter. global_fetch_strictly_public lets
 	// the Worker call Twilio over the public internet.
@@ -35,8 +38,7 @@
 		{
 			"binding": "DB",
 			"database_name": "pau_nafeesahdb",
-			"database_id": "69289099-a93d-4659-8d46-f09c351d11fc",
-			"remote": true
+			"database_id": "69289099-a93d-4659-8d46-f09c351d11fc"
 		}
 	],
 	"r2_buckets": [
