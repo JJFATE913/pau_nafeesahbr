@@ -247,7 +247,8 @@ export default function BookingCalendar() {
               Service
             </FormLabel>
             <Typography color="text.secondary" sx={{ mb: 2 }}>
-              Choose what you want done first. Open times change with the length of the visit.
+              Choose what you want done first. Starts stay on a 30-minute grid; longer visits just
+              block more of the day.
             </Typography>
             <RadioGroup
               aria-labelledby="service-label"

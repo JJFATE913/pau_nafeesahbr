@@ -147,7 +147,7 @@ export function getAvailableSlots(
 ): SlotStatus[] {
   const blocked = new Set(blockedTimes);
   const dayAppointments = appointments.filter((item) => item.date === dateIso);
-  const starts = startTimesForDuration(durationMinutes);
+  const starts = startTimesForDuration();
 
   return starts.map((time) => {
     const ticks = ticksCovered(time, durationMinutes);
@@ -182,8 +182,8 @@ export function isValidTimeSlot(value: string) {
   return isGridTime(value);
 }
 
-export function isValidStartTime(time: string, durationMinutes: number) {
-  return startTimesForDuration(durationMinutes).includes(time);
+export function isValidStartTime(time: string) {
+  return startTimesForDuration().includes(time);
 }
 
 export function normalizePhone(phone: string) {

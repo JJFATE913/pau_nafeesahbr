@@ -104,14 +104,12 @@ export function formatDuration(minutes: number) {
   return `${Math.floor(minutes / 60)} hr ${minutes % 60} min`;
 }
 
-export function startTimesForDuration(durationMinutes: number) {
-  const step = durationMinutes <= 30 ? GRID_MINUTES : 60;
+/** Every service can start on the 30-minute grid; duration is checked separately for conflicts. */
+export function startTimesForDuration() {
   const times: string[] = [];
-  for (let time = STUDIO_OPEN_MINUTES; time <= STUDIO_CLOSE_MINUTES; time += step) {
+  for (let time = STUDIO_OPEN_MINUTES; time <= STUDIO_CLOSE_MINUTES; time += GRID_MINUTES) {
     times.push(timeFromMinutes(time));
   }
-  const lastStart = timeFromMinutes(STUDIO_CLOSE_MINUTES);
-  if (!times.includes(lastStart)) times.push(lastStart);
   return times;
 }
 
