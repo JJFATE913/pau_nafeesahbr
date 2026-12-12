@@ -80,6 +80,29 @@ async function releaseBusy(date: string, ticks: string[]) {
   await Promise.all(ticks.map((tick) => deleteItem(BUSY, slotKey(date, tick))));
 }
 
+/**
+ * Cancels one appointment by id. Releases only that visit’s busy ticks and deletes only
+ * that appointment record — other bookings on the same day are left alone.
+ */
+export async function cancelAppointment(id: string): Promise<Appointment | null> {
+  const appointment = await getAppointmentById(id);
+  if (!appointment) return null;
+
+  const duration = appointmentDuration(appointment);
+  const ticks = ticksCovered(appointment.time, duration);
+  for (const tick of ticks) {
+    const busy = await getItem(BUSY, slotKey(appointment.date, tick));
+    if (busy && String(busy.appointmentId ?? "") === appointment.id) {
+      await deleteItem(BUSY, slotKey(appointment.date, tick));
+    }
+  }
+
+  await deleteItem(COLLECTION, slotKey(appointment.date, appointment.time));
+  // Drop a pending day-before reminder if one was recorded for this visit only.
+  await deleteItem("sms-reminder", appointment.id);
+  return appointment;
+}
+
 /** Returns false when the chair is already taken for any part of the visit. */
 export async function createAppointment(appointment: Appointment): Promise<boolean> {
   const duration = appointmentDuration(appointment);

@@ -1,5 +1,6 @@
 "use client";
 
+import AdminAppointmentsManager from "@/components/AdminAppointmentsManager";
 import AdminAvailabilityManager from "@/components/AdminAvailabilityManager";
 import AdminGalleryManager from "@/components/AdminGalleryManager";
 import Alert from "@mui/material/Alert";
@@ -77,8 +78,8 @@ export default function AdminPage() {
         {checking ? null : authenticated ? (
           <>
             <Typography color="text.secondary" sx={{ mb: 3, maxWidth: 680 }}>
-              Block hours when you are out of the salon, or publish new looks. Use the same login
-              from the studio computer or phone.
+              Block hours, cancel a guest booking, or publish new looks. Use the same login from the
+              studio computer or phone.
             </Typography>
             <Tabs
               value={tab}
@@ -86,9 +87,16 @@ export default function AdminPage() {
               sx={{ mb: 4, borderBottom: "1px solid rgba(244, 167, 197, 0.16)" }}
             >
               <Tab label="Hours" />
+              <Tab label="Appointments" />
               <Tab label="Gallery" />
             </Tabs>
-            {tab === 0 ? <AdminAvailabilityManager /> : <AdminGalleryManager />}
+            {tab === 0 ? (
+              <AdminAvailabilityManager />
+            ) : tab === 1 ? (
+              <AdminAppointmentsManager />
+            ) : (
+              <AdminGalleryManager />
+            )}
           </>
         ) : (
           <Box
@@ -108,7 +116,7 @@ export default function AdminPage() {
               </Alert>
             ) : null}
             <Typography sx={{ mb: 2 }} color="text.secondary">
-              Sign in to block appointment hours and update Past Customer photos.
+              Sign in to manage hours, cancel appointments, and update Past Customer photos.
             </Typography>
             <TextField
               label="Staff password"
