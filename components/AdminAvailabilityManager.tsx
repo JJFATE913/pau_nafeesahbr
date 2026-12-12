@@ -85,7 +85,7 @@ export default function AdminAvailabilityManager() {
         <Typography color="text.secondary" sx={{ maxWidth: 640 }}>
           Choose a studio day, then tap an open time to take it off the book. The chair is shown in
           30-minute blocks, so a two-hour visit occupies four of them. Tap a blocked time to put it
-          back. Guest bookings stay reserved until you contact them separately.
+          back. To cancel a guest booking, use the Appointments tab.
         </Typography>
         {error ? <Alert severity="error">{error}</Alert> : null}
         <Box
