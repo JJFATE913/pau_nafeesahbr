@@ -1,6 +1,7 @@
 "use client";
 
 import { readJson, type ApiError } from "@/lib/api-client";
+import { blockNonDigitPhoneKeys, formatUsPhoneInput, US_PHONE_PLACEHOLDER } from "@/lib/phone";
 import {
   BOOKING_SERVICES,
   CLOSED_WEEKDAYS,
@@ -388,10 +389,18 @@ export default function BookingCalendar() {
               <TextField
                 label="Phone number"
                 value={phone}
-                onChange={(event) => setPhone(event.target.value)}
+                onChange={(event) => setPhone(formatUsPhoneInput(event.target.value))}
+                onKeyDown={blockNonDigitPhoneKeys}
                 required
                 autoComplete="tel"
-                placeholder={business.phoneDisplay}
+                placeholder={US_PHONE_PLACEHOLDER}
+                slotProps={{
+                  htmlInput: {
+                    inputMode: "numeric",
+                    maxLength: 12,
+                    pattern: "[0-9]{3}-[0-9]{3}-[0-9]{4}",
+                  },
+                }}
               />
               <Stack spacing={2} sx={{ width: "100%" }}>
                 <ConsentCheck checked={agreedTerms} onChange={setAgreedTerms}>
