@@ -1,9 +1,14 @@
 "use client";
 
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import ImageListItemBar from "@mui/material/ImageListItemBar";
@@ -29,6 +34,9 @@ export default function AdminGalleryManager() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<GalleryItem | null>(null);
+  const [editCaption, setEditCaption] = useState("");
+  const [savingTitle, setSavingTitle] = useState(false);
   const theme = useTheme();
   const compact = useMediaQuery(theme.breakpoints.down("sm"));
   const medium = useMediaQuery(theme.breakpoints.down("md"));
@@ -74,6 +82,48 @@ export default function AdminGalleryManager() {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setBusy(false);
+    }
+  }
+
+  function startEdit(item: GalleryItem) {
+    setError(null);
+    setMessage(null);
+    setEditing(item);
+    setEditCaption(item.caption);
+  }
+
+  function closeEdit() {
+    if (savingTitle) return;
+    setEditing(null);
+    setEditCaption("");
+  }
+
+  async function saveTitle() {
+    if (!editing) return;
+    setSavingTitle(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const response = await fetch("/api/gallery", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ id: editing.id, caption: editCaption }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to update title");
+      const nextCaption =
+        typeof data.item?.caption === "string" ? data.item.caption : editCaption.trim().slice(0, 120);
+      setItems((current) =>
+        current.map((item) => (item.id === editing.id ? { ...item, caption: nextCaption } : item)),
+      );
+      setMessage("Title updated.");
+      setEditing(null);
+      setEditCaption("");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Unable to update title");
+    } finally {
+      setSavingTitle(false);
     }
   }
 
@@ -123,7 +173,7 @@ export default function AdminGalleryManager() {
             />
           </Button>
           <TextField
-            label="Caption (optional)"
+            label="Title (optional)"
             value={caption}
             onChange={(event) => setCaption(event.target.value)}
           />
@@ -140,18 +190,64 @@ export default function AdminGalleryManager() {
             <ImageListItemBar
               title={item.caption || "Untitled look"}
               actionIcon={
-                <IconButton
-                  aria-label={`Delete ${item.caption || "photo"}`}
-                  onClick={() => handleDelete(item.id)}
-                  sx={{ color: "white" }}
-                >
-                  <DeleteOutlineIcon />
-                </IconButton>
+                <Box sx={{ display: "flex", pr: 0.5 }}>
+                  <IconButton
+                    aria-label={`Edit title for ${item.caption || "photo"}`}
+                    onClick={() => startEdit(item)}
+                    sx={{ color: "white" }}
+                  >
+                    <EditOutlinedIcon />
+                  </IconButton>
+                  <IconButton
+                    aria-label={`Delete ${item.caption || "photo"}`}
+                    onClick={() => handleDelete(item.id)}
+                    disabled={busy}
+                    sx={{ color: "white" }}
+                  >
+                    <DeleteOutlineIcon />
+                  </IconButton>
+                </Box>
               }
             />
           </ImageListItem>
         ))}
       </ImageList>
+      <Dialog
+        open={Boolean(editing)}
+        onClose={closeEdit}
+        fullWidth
+        maxWidth="xs"
+        slotProps={{
+          paper: {
+            component: "form",
+            onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
+              event.preventDefault();
+              void saveTitle();
+            },
+          },
+        }}
+      >
+        <DialogTitle>Edit title</DialogTitle>
+        <DialogContent>
+          <TextField
+            autoFocus
+            margin="dense"
+            label="Title"
+            value={editCaption}
+            onChange={(event) => setEditCaption(event.target.value)}
+            fullWidth
+            slotProps={{ htmlInput: { maxLength: 120 } }}
+          />
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={closeEdit} color="inherit" disabled={savingTitle}>
+            Cancel
+          </Button>
+          <Button type="submit" variant="contained" disabled={savingTitle}>
+            {savingTitle ? "Saving…" : "Save title"}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Stack>
   );
 }

@@ -9,6 +9,7 @@ import {
   publicGalleryPath,
   putPhoto,
   removeGalleryItem,
+  updateGalleryCaption,
   type GalleryItem,
 } from "@/lib/gallery";
 
@@ -54,6 +55,29 @@ export async function POST(request: Request) {
   };
   await addGalleryItem(item);
   return NextResponse.json({ ok: true, item: { ...item, url: publicGalleryPath(filename) } });
+}
+
+export async function PATCH(request: Request) {
+  if (!(await isAdminAuthenticated(request))) {
+    return NextResponse.json({ error: "Please sign in to update the gallery." }, { status: 401 });
+  }
+
+  const body = (await request.json()) as { id?: string; caption?: unknown };
+  const id = typeof body.id === "string" ? body.id.trim() : "";
+  const caption = typeof body.caption === "string" ? body.caption.trim().slice(0, 120) : "";
+  if (!id) {
+    return NextResponse.json({ error: "Choose a photo to rename." }, { status: 400 });
+  }
+
+  const item = await updateGalleryCaption(id, caption);
+  if (!item) {
+    return NextResponse.json({ error: "Photo not found." }, { status: 404 });
+  }
+
+  return NextResponse.json({
+    ok: true,
+    item: { ...item, url: publicGalleryPath(item.filename) },
+  });
 }
 
 export async function DELETE(request: Request) {

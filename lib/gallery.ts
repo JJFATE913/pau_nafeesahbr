@@ -1,5 +1,5 @@
 import { r2 } from "@/lib/cloudflare";
-import { deleteItem, putItem, queryItems } from "@/lib/db";
+import { deleteItem, getItem, putItem, queryItems } from "@/lib/db";
 
 export type GalleryItem = {
   id: string;
@@ -34,6 +34,20 @@ export async function listGallery(): Promise<GalleryItem[]> {
 
 export async function addGalleryItem(item: GalleryItem) {
   await putItem({ pk: COLLECTION, sk: item.id, ...item });
+}
+
+export async function updateGalleryCaption(id: string, caption: string): Promise<GalleryItem | null> {
+  const existing = await getItem(COLLECTION, id);
+  if (!existing) return null;
+  const item: GalleryItem = {
+    id: String(existing.id ?? id),
+    filename: String(existing.filename ?? ""),
+    caption,
+    createdAt: String(existing.createdAt ?? new Date().toISOString()),
+  };
+  if (!item.filename) return null;
+  await putItem({ pk: COLLECTION, sk: item.id, ...item });
+  return item;
 }
 
 export async function removeGalleryItem(id: string) {
