@@ -2,6 +2,9 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "pau-nafeesah-beauty-room",
 	"main": "worker.ts",
+	// Custom domain is attached in the dashboard; skip workers.dev subdomain API
+	// (the Cloud Agent API token lacks Workers Subdomain read permission).
+	"workers_dev": false,
 	"compatibility_date": "2026-08-01",
 	// nodejs_compat is required by the Next.js adapter. global_fetch_strictly_public lets
 	// the Worker call Twilio over the public internet.

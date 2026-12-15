@@ -104,24 +104,41 @@ export function formatDuration(minutes: number) {
   return `${Math.floor(minutes / 60)} hr ${minutes % 60} min`;
 }
 
-export function startTimesForDuration(durationMinutes: number) {
-  const step = durationMinutes <= 30 ? GRID_MINUTES : 60;
+/** Every service can start on the 30-minute grid; duration is checked separately for conflicts. */
+export function startTimesForDuration() {
   const times: string[] = [];
-  for (let time = STUDIO_OPEN_MINUTES; time <= STUDIO_CLOSE_MINUTES; time += step) {
+  for (let time = STUDIO_OPEN_MINUTES; time <= STUDIO_CLOSE_MINUTES; time += GRID_MINUTES) {
     times.push(timeFromMinutes(time));
   }
-  const lastStart = timeFromMinutes(STUDIO_CLOSE_MINUTES);
-  if (!times.includes(lastStart)) times.push(lastStart);
   return times;
 }
 
 export function ticksCovered(start: string, durationMinutes: number) {
+  const startMin = minutesFromTime(start);
+  const end = startMin + durationMinutes;
   const ticks: string[] = [];
-  const end = minutesFromTime(start) + durationMinutes;
-  for (let time = minutesFromTime(start); time < end; time += GRID_MINUTES) {
+  const first = Math.floor(startMin / GRID_MINUTES) * GRID_MINUTES;
+  for (let time = first; time < end; time += GRID_MINUTES) {
     ticks.push(timeFromMinutes(time));
   }
   return ticks;
+}
+
+export function isValidClockTime(value: string) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+/** Staff may start a visit at any clock time from open through last start (5:30 PM). */
+export function isValidStudioStartTime(time: string) {
+  if (!isValidClockTime(time)) return false;
+  const minutes = minutesFromTime(time);
+  return minutes >= STUDIO_OPEN_MINUTES && minutes <= STUDIO_CLOSE_MINUTES;
+}
+
+export function normalizeClockTime(value: string) {
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)/.exec(value.trim());
+  if (!match) return "";
+  return `${String(Number(match[1])).padStart(2, "0")}:${match[2]}`;
 }
 
 export function rangesOverlap(

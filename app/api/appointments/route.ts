@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  if (!isValidDateIso(date) || !isValidStartTime(time, durationForService(serviceKind))) {
+  if (!isValidDateIso(date) || !isValidStartTime(time)) {
     return NextResponse.json({ error: "Please choose a date and time." }, { status: 400 });
   }
 

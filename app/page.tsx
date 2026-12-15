@@ -17,9 +17,9 @@ const heroButtonSx = {
   whiteSpace: "nowrap",
   width: "max-content",
   flexShrink: 0,
-  fontSize: { xs: 12, md: 13 },
-  letterSpacing: "0.06em",
-  px: { xs: 2.25, md: 2.75 },
+  fontSize: { xs: 12, md: 12 },
+  letterSpacing: "0.04em",
+  px: { xs: 2, md: 2.25 },
   py: 1.15,
   lineHeight: 1.2,
   minHeight: 44,
@@ -33,7 +33,7 @@ export default function HomePage() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(320px, 560px)" },
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(360px, 728px)" },
               gap: { xs: 3, md: 3 },
               alignItems: "center",
             }}
@@ -72,28 +72,13 @@ export default function HomePage() {
                 {business.tagline}. A relaxing, invigorating, appointment-only room for lashes, powder brows, epilation and makeup.
                 We strive to make you feel glam and beautiful.
               </Typography>
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={1.5}
-                sx={{ mt: 5, alignItems: "flex-start", flexWrap: "wrap" }}
-              >
-                <Button href="/book" variant="contained" sx={heroButtonSx}>
-                  Book an appointment
-                </Button>
-                <Button href="/prices" variant="outlined" color="inherit" sx={heroButtonSx}>
-                  View prices
-                </Button>
-                <Button href="/past-customers" variant="outlined" color="inherit" sx={heroButtonSx}>
-                  View past customers
-                </Button>
-              </Stack>
             </Box>
             <Box
               sx={{
                 order: { xs: 0, md: 0 },
                 position: "relative",
                 width: "100%",
-                maxWidth: { xs: 320, md: 560 },
+                maxWidth: { xs: 468, md: 728 },
                 mx: { xs: "auto", md: 0 },
                 justifySelf: { md: "end" },
                 aspectRatio: "5400 / 3600",
@@ -103,11 +88,36 @@ export default function HomePage() {
                 src="/Logo_BR.PNG"
                 alt={`${business.name} logo`}
                 fill
-                sizes="(max-width: 900px) 320px, 560px"
+                sizes="(max-width: 900px) 468px, 728px"
                 style={{ objectFit: "contain" }}
                 priority
               />
             </Box>
+            <Stack
+              direction="row"
+              useFlexGap
+              sx={{
+                order: { xs: 2, md: 0 },
+                gridColumn: { md: "1 / -1" },
+                mt: { xs: 1, md: 2 },
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                flexWrap: "wrap",
+                alignItems: { xs: "flex-start", sm: "center" },
+                columnGap: 1.5,
+                rowGap: 1.5,
+              }}
+            >
+              <Button href="/book" variant="contained" sx={heroButtonSx}>
+                Book an appointment
+              </Button>
+              <Button href="/prices" variant="outlined" color="inherit" sx={heroButtonSx}>
+                View prices
+              </Button>
+              <Button href="/past-customers" variant="outlined" color="inherit" sx={heroButtonSx}>
+                View past customers
+              </Button>
+            </Stack>
           </Box>
         </Container>
       </Box>
