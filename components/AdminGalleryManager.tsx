@@ -212,41 +212,35 @@ export default function AdminGalleryManager() {
           </ImageListItem>
         ))}
       </ImageList>
-      <Dialog
-        open={Boolean(editing)}
-        onClose={closeEdit}
-        fullWidth
-        maxWidth="xs"
-        slotProps={{
-          paper: {
-            component: "form",
-            onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
-              event.preventDefault();
-              void saveTitle();
-            },
-          },
-        }}
-      >
-        <DialogTitle>Edit title</DialogTitle>
-        <DialogContent>
-          <TextField
-            autoFocus
-            margin="dense"
-            label="Title"
-            value={editCaption}
-            onChange={(event) => setEditCaption(event.target.value)}
-            fullWidth
-            slotProps={{ htmlInput: { maxLength: 120 } }}
-          />
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={closeEdit} color="inherit" disabled={savingTitle}>
-            Cancel
-          </Button>
-          <Button type="submit" variant="contained" disabled={savingTitle}>
-            {savingTitle ? "Saving…" : "Save title"}
-          </Button>
-        </DialogActions>
+      <Dialog open={Boolean(editing)} onClose={closeEdit} fullWidth maxWidth="xs">
+        <Box
+          component="form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void saveTitle();
+          }}
+        >
+          <DialogTitle>Edit title</DialogTitle>
+          <DialogContent>
+            <TextField
+              autoFocus
+              margin="dense"
+              label="Title"
+              value={editCaption}
+              onChange={(event) => setEditCaption(event.target.value)}
+              fullWidth
+              slotProps={{ htmlInput: { maxLength: 120 } }}
+            />
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2 }}>
+            <Button type="button" onClick={closeEdit} color="inherit" disabled={savingTitle}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="contained" disabled={savingTitle}>
+              {savingTitle ? "Saving…" : "Save title"}
+            </Button>
+          </DialogActions>
+        </Box>
       </Dialog>
     </Stack>
   );
